@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - Simple Brown Box</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="css/loader.css">
+</head> 
+
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index1.html"><img src="assets/LOGO.png" alt="Company Logo"></a>  
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index1.html">Главная</a></li>
+                <li><a href="index2.html">Католог</a></li>
+                <li><a href="dashboard.html">Панель</a></li>
+                <li><a href="login.html">Войти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="catalogue-title">Каталог подарков</h1>
+        <section class="product-container">
+            <article class="product-card" data-product-id="1">
+                <img src="assets/2025-11-29_13-43-34.png" alt="Подарочный бокс" class="product-image">
+                <h3>Подарочный бокс "Для неё"</h3>
+                <p>Секретный бокс с сюрпризами</p>
+                <span class="price">10000₽</span>
+                <button class="view-btn" onclick="openModal(1)">Подробнее</button>
+                <button class="buy-btn">Купить</button>
+            </article>
+            <article class="product-card" data-product-id="2">
+                <img src="assets/2025-11-29_13-55-14.png" alt="Подарочный бокс" class="product-image">
+                <h3>Подарочный бокс "Свадебный"</h3>
+                <p>Роскошный бокс для молодоженов</p>
+                <span class="price">15000₽</span>
+                <button class="view-btn" onclick="openModal(2)">Подробнее</button>
+                <button class="buy-btn">Купить</button>
+            </article>
+            <article class="product-card" data-product-id="3">
+                <img src="assets/2025-11-29_13-44-30.png" alt="Подарочный бокс" class="product-image">
+                <h3>Подарочный бокс "Праздничный"</h3>
+                <p>Бокс для особых праздников</p>
+                <span class="price">12000₽</span>
+                <button class="view-btn" onclick="openModal(3)">Подробнее</button>
+                <button class="buy-btn">Купить</button>
+            </article>
+            <article class="product-card" data-product-id="4">
+                <img src="assets/2025-11-29_13-45-20.png" alt="Подарочный бокс" class="product-image">
+                <h3>Подарочный бокс "Романтический"</h3>
+                <p>Идеальный подарок для влюбленных</p>
+                <span class="price">11000₽</span>
+                <button class="view-btn" onclick="openModal(4)">Подробнее</button>
+                <button class="buy-btn">Купить</button>
+            </article>
+            <article class="product-card" data-product-id="5">
+                <img src="assets/nabor.png" alt="Подарочный бокс" class="product-image">
+                <h3>Подарочный бокс "День рождения"</h3>
+                <p>Специальный бокс для именинника</p>
+                <span class="price">13000₽</span>
+                <button class="view-btn" onclick="openModal(5)">Подробнее</button>
+                <button class="buy-btn">Купить</button>
+            </article>
+            <article class="product-card" data-product-id="6">
+                <img src="assets/2025-11-29_13-57-57.png" alt="Подарочный бокс" class="product-image">
+                <h3>Подарочный бокс "Новогодний"</h3>
+                <p>Волшебный бокс для Нового года</p>
+                <span class="price">14000₽</span>
+                <button class="view-btn" onclick="openModal(6)">Подробнее</button>
+                <button class="buy-btn">Купить</button>
+            </article>
+        </section>
+    </main>
+
+   
+    <!-- Модальное окно просмотра товара -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="Подарочный бокс" class="modal-image">
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDescription"></p>
+                    <div class="modal-items">
+                        <h3>Содержимое бокса:</h3>
+                        <ul id="modalItemsList"></ul>
+                    </div>
+                    <div class="modal-price">
+                        <span class="price-label">Цена:</span>
+                        <span id="modalPrice" class="price"></span>
+                    </div>
+                    <button class="buy-btn-modal" id="buyFromModal">Купить сейчас</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно оформления заказа -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content order-modal-content">
+            <span class="close" id="closeOrderModal">&times;</span>
+            <div class="order-modal-body">
+                <h2>Оформление заказа</h2>
+                <div class="order-product-info">
+                    <h3 id="orderProductTitle"></h3>
+                    <p class="order-product-price" id="orderProductPrice"></p>
+                </div>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="orderAddress">Адрес доставки *</label>
+                        <input type="text" id="orderAddress" name="address" required placeholder="Введите адрес доставки">
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPhone">Телефон *</label>
+                        <input type="tel" id="orderPhone" name="phone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                    <div class="form-group">
+                        <label for="orderPayment">Способ оплаты *</label>
+                        <select id="orderPayment" name="payment" required>
+                            <option value="">Выберите способ оплаты</option>
+                            <option value="card">Банковская карта</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="cash">Наличными при получении</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderComment">Комментарий к заказу</label>
+                        <textarea id="orderComment" name="comment" rows="3" placeholder="Дополнительные пожелания (необязательно)"></textarea>
+                    </div>
+                    <div class="order-actions">
+                        <button type="button" class="cancel-btn" id="cancelOrder">Отмена</button>
+                        <button type="submit" class="submit-order-btn">Оформить заказ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <section class="footer-section">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="index1.html">Главная</a></li>
+                    <li><a href="dashboard.html">Панель</a></li>
+                    <li><a href="login.html">Вход</a></li>
+                </ul>
+            </section>
+            <section class="footer-section">
+                <h4>Категории</h4>
+                <ul>
+                    <li><a href="index2.html">Подарки на День Рождения </a></li>
+                    <li><a href="index2.html">Подарки на Новый Год</a></li>
+                    <li><a href="index2.html">Свадебные подарки</a></li>
+                    <li><a href="index2.html">Подарки на День влюбленных</a></li>
+                    <li><a href="index2.html">Подарки для неё</a></li>
+                </ul>
+            </section>
+            <section class="footer-section">
+                <h4>Контактная информация</h4>
+                <address>
+                    <p>Flat 44, Manley Heights<br>1 South Way, Wembley</p>
+                    <p>Phone: +44 1234567899</p>
+                    <p>Email: <a href="mailto:Company@SimpleBrownBox.co.uk">Company@SimpleBrownBox.co.uk</a></p>
+                    <p>Email: <a href="mailto:Service@SimpleBrownBox.co.uk">Service@SimpleBrownBox.co.uk</a></p>
+                    <p>Email: <a href="mailto:Hello@SimpleBrownBox.co.uk">Hello@SimpleBrownBox.co.uk</a></p>
+                </address>
+            </section>
+            <section class="footer-section">
+                <h4>Платежная информация</h4>
+                <p>МЫ ПРИНИМАЕМ ВСЕ ОСНОВНЫЕ ПЛАТЕЖНЫЕ КАРТЫ. Все платежи осуществляются через защищенную платформу PAYPAL.</p>
+                <p>УЧЕТНАЯ ЗАПИСЬ PAYPAL НЕ ТРЕБУЕТСЯ.</p>
+            </section>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 «Simple Brown Box»</p>
+            <p><a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+    <script src="js/catalogue.js"></script>
+    <script src="js/smooth-scroll.js"></script>
+</body>
